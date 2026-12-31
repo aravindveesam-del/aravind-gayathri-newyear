@@ -1,1 +1,211 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aravind ❤️ Gayathri</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;
+ font-family:Arial,sans-serif;
+ color:white;text-align:center;
+ background:linear-gradient(#111b48,#543c82,#f18b9a);
+}
+h1{font-size:clamp(25px,7vw,42px);margin:20px 0 5px}
+p{margin:5px}
+.scene{
+ position:relative;height:58vh;min-height:340px;
+ overflow:hidden;
+}
+.moon{
+ position:absolute;right:12%;top:8%;
+ width:65px;height:65px;border-radius:50%;
+ background:#fff3c4;box-shadow:0 0 35px #fff3c4;
+}
+.stars{position:absolute;inset:0;
+ background-image:radial-gradient(white 1px,transparent 2px);
+ background-size:45px 45px;opacity:.7;
+}
+.island{
+ position:absolute;bottom:0;left:50%;
+ transform:translateX(-50%);
+ width:310px;height:120px;
+ border-radius:50% 50% 35% 35%;
+ background:linear-gradient(#4cbd79,#176447);
+ box-shadow:0 -10px 30px #4ad68b;
+}
+.water{
+ position:absolute;bottom:0;width:100%;height:80px;
+ background:linear-gradient(transparent,#244e88);
+}
+.couple{
+ position:absolute;bottom:95px;left:50%;
+ transform:translateX(-50%);
+ display:flex;align-items:flex-end;gap:12px;
+}
+.person{position:relative;width:75px;height:145px;
+ transform-origin:bottom center}
+.head{
+ position:absolute;top:0;left:12px;
+ width:52px;height:55px;border-radius:48%;
+ background:#f2bd91;border:3px solid #573b39;
+}
+.hair{
+ position:absolute;top:-5px;left:10px;
+ width:55px;height:27px;border-radius:50% 50% 15% 15%;
+ background:#30232c;z-index:2;
+}
+.eye{position:absolute;top:25px;left:13px;
+ width:5px;height:5px;background:#30232c;border-radius:50%;
+ box-shadow:20px 0 #30232c}
+.body{
+ position:absolute;top:52px;left:8px;
+ width:60px;height:75px;border-radius:20px 20px 12px 12px;
+ background:#4c85db;
+}
+.girl .body{background:#ed6eaa}
+.leg{
+ position:absolute;top:118px;left:17px;
+ width:15px;height:27px;background:#30314d;
+ border-radius:8px;
+}
+.leg.two{left:43px}
+.girl .hair{background:#38202b}
+.girl .body{background:#e95b9d}
+.heart{
+ position:absolute;top:-30px;left:30px;
+ font-size:25px;animation:float 1.5s infinite alternate;
+}
+@keyframes float{to{transform:translateY(-14px) scale(1.2)}}
+@keyframes dance{
+ 0%,100%{transform:rotate(-8deg)}
+ 50%{transform:rotate(8deg) translateY(-12px)}
+}
+.dancing .person{animation:dance .45s infinite}
+.hug .couple{gap:0}
+.hug .person{transform:translateX(8px)}
+.message{
+ position:relative;z-index:2;
+ font-size:18px;margin:10px auto;
+ padding:0 12px;max-width:400px;
+}
+.controls{
+ position:relative;z-index:5;
+ display:flex;justify-content:center;flex-wrap:wrap;gap:9px;
+ padding:10px;
+}
+button{
+ border:0;border-radius:25px;
+ padding:12px 17px;
+ background:#ff75a9;color:white;
+ font-weight:bold;font-size:14px;
+ box-shadow:0 4px 12px #0005;
+}
+button:active{transform:scale(.94)}
+#fireworks{position:absolute;inset:0;pointer-events:none}
+footer{font-size:12px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="moon"></div>
+<h1>Happy New Year ❤️</h1>
+<p>Aravind & Gayathri</p>
+
+<div class="scene" id="scene">
+ <div class="water"></div>
+ <div class="island"></div>
+ <div class="couple" id="couple">
+  <div class="person boy">
+   <div class="heart">❤️</div>
+   <div class="hair"></div>
+   <div class="head"><div class="eye"></div></div>
+   <div class="body"></div>
+   <div class="leg"></div><div class="leg two"></div>
+  </div>
+  <div class="person girl">
+   <div class="heart">💕</div>
+   <div class="hair"></div>
+   <div class="head"><div class="eye"></div></div>
+   <div class="body"></div>
+   <div class="leg"></div><div class="leg two"></div>
+  </div>
+ </div>
+ <canvas id="fireworks"></canvas>
+</div>
+
+<div class="message" id="message">
+ A beautiful new year begins with you ✨
+</div>
+
+<div class="controls">
+ <button onclick="dance()">💃 Dance</button>
+ <button onclick="hug()">🤗 Hug</button>
+ <button onclick="movie()">🎬 Movie</button>
+ <button onclick="celebrate()">🎆 Fireworks</button>
+ <button onclick="music()">🎵 Music</button>
+</div>
+
+<footer>Made with ❤️ by Aravind</footer>
+
+<script>
+const scene=document.getElementById("scene");
+const couple=document.getElementById("couple");
+const message=document.getElementById("message");
+let dancing=false;
+
+function dance(){
+ scene.classList.remove("hug");
+ scene.classList.toggle("dancing");
+ message.textContent="Let's dance together Gayathri 💃❤️";
+}
+function hug(){
+ scene.classList.remove("dancing");
+ scene.classList.add("hug");
+ message.textContent="A warm hug for you Gayathri 🤗❤️";
+}
+function movie(){
+ scene.classList.remove("dancing","hug");
+ message.textContent="Our little movie night together 🍿🎬❤️";
+}
+function celebrate(){
+ message.textContent="Happy New Year Gayathri! 🎆✨";
+ for(let i=0;i<35;i++) createFirework();
+}
+function createFirework(){
+ const e=document.createElement("div");
+ e.textContent=["✨","🎆","💖","⭐"][Math.floor(Math.random()*4)];
+ e.style.position="absolute";
+ e.style.left=Math.random()*90+"%";
+ e.style.top=Math.random()*65+"%";
+ e.style.fontSize=(15+Math.random()*25)+"px";
+ e.style.transition="all 1.5s";
+ scene.appendChild(e);
+ setTimeout(()=>e.remove(),1800);
+}
+let audio;
+function music(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!audio)audio=new AC();
+  let notes=[523,659,784,659,587,698,880];
+  notes.forEach((n,i)=>{
+   let o=audio.createOscillator();
+   let g=audio.createGain();
+   o.frequency.value=n;
+   g.gain.value=.06;
+   o.connect(g);g.connect(audio.destination);
+   o.start(audio.currentTime+i*.25);
+   o.stop(audio.currentTime+i*.25+.2);
+  });
+  message.textContent="A little melody for you 🎵❤️";
+ }catch(e){
+  message.textContent="Music not supported in this browser";
+ }
+}
+</script>
+</body>
+</html>
